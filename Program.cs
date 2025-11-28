@@ -6,8 +6,12 @@ using PizzaStore.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add DbContext
-builder.Services.AddDbContext<PizzaDb>(
-    options => options.UseInMemoryDatabase("pizzas"));
+var connectionString = builder.Configuration.GetConnectionString("Pizzas")
+    ?? "Data Source=Pizzas.db";
+
+builder.Services.AddDbContext<PizzaDb>(options =>
+    options.UseSqlite(connectionString));
+
 
 // Add Swagger
 builder.Services.AddEndpointsApiExplorer();
